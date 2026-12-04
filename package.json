@@ -1,0 +1,29 @@
+{
+  "name": "backend",
+  "version": "1.0.0",
+  "description": "",
+  "homepage": "https://github.com/Rishi-Kukadiya/SundarSaathiBackend#readme",
+  "bugs": {
+    "url": "https://github.com/Rishi-Kukadiya/SundarSaathiBackend/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Rishi-Kukadiya/SundarSaathiBackend.git"
+  },
+  "license": "ISC",
+  "author": "Rishi-Kukadiya",
+  "type": "module",
+  "main": "app.js",
+  "scripts": {
+    "dev": "nodemon app.js"
+  },
+  "dependencies": {
+    "bcrypt": "^6.0.0",
+    "dotenv": "^18.0.10",
+    "express": "^5.3.0",
+    "joi": "^18.3.2",
+    "mongoose": "^9.13.2",
+    "nodemon": "^3.1.14",
+    "validator": "^13.15.35"
+  }
+}
