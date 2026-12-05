@@ -5,6 +5,5 @@ const router = Router();
 
 
 router.post("/register", validate, register);
-
 export default router;
        
