@@ -2,7 +2,7 @@ import Joi from "joi";
 
 const objectId = Joi.string().hex().length(24);
 
-const registerSchema = Joi.object({
+export const registerSchema = Joi.object({
   name: Joi.string().trim().min(2).max(100).required().messages({
     "string.empty": "Name is required",
     "string.min": "Name must be at least 2 characters",
@@ -78,18 +78,4 @@ const registerSchema = Joi.object({
   }),
 });
 
-export const validate = (req, res, next) => {
-  const { error, value } = registerSchema.validate(req.body, {
-    abortEarly: false,
-    stripUnknown: true,
-    convert: true,
-  });
-  if (error) {
-    return res.status(400).json({
-      success: false,
-      errors: error.details.map((d) => d.message)[0],
-    });
-  }
-  req.body = value;
-  next();
-};
+
