@@ -1,10 +1,16 @@
 import bcrypt from "bcrypt";
 import artist from "../models/artist.model.js";
 import { redis } from "../configs/redis.config.js";
-import { createSession } from "./token.service.js";
+import {
+  createSession,
+  rotateSession,
+  destroySession,
+  signAccessToken,
+  revokeAllSessions,
+  revokeSession,
+} from "./token.service.js";
 
 const DUMMY_HASH = bcrypt.hashSync("dummy-password", 10);
-
 
 const fail = (status, message) => Object.assign(new Error(message), { status });
 
@@ -27,7 +33,6 @@ export const login = async ({ identifier, password, ip }) => {
   if (await isLocked(limitKeys)) {
     throw fail(429, "Too many failed attempts. Please try again later");
   }
-
 
   const query = identifier.includes("@")
     ? { email: identifier }
@@ -63,3 +68,31 @@ export const login = async ({ identifier, password, ip }) => {
     },
   };
 };
+
+export const refresh = async (refreshToken) => {
+  const sid =
+    typeof refreshToken === "string" ? refreshToken.split(".")[0] : null;
+  if (!sid || !/^[0-9a-f-]{36}$/.test(sid))
+    throw fail(401, "Session timed out");
+
+  const { status, ver, artistId, newRefreshToken } = await rotateSession(
+    sid,
+    refreshToken,
+  );
+
+  if (status !== 1) throw fail(401, "Session timed out");
+
+  const Artist = await artist.findById(artistId).select("profile_status");
+  if (!Artist || Artist.profile_status !== "active") {
+    await destroySession(sid, artistId);
+    throw fail(401, "Session timed out");
+  }
+
+  const accessToken = signAccessToken({ artistId, sid, ver });
+  return { accessToken, refreshToken: newRefreshToken };
+};
+
+export const logout = (refreshToken) => revokeSession(refreshToken);
+export const logoutAll = (artistId) => revokeAllSessions(artistId);
+
+

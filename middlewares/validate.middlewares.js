@@ -13,3 +13,19 @@ export const validate = (schema) => (req, res, next) => {
   req.body = value;
   next();
 };
+
+export const validateParams = (schema) => (req, res, next) => {
+  const { error, value } = schema.validate(req.params, {
+    abortEarly: false,
+    stripUnknown: true,
+    convert: true,
+  });
+  if (error) {
+    return res.status(400).json({
+      success: false,
+      errors: error.details.map((d) => d.message)[0],
+    });
+  }
+  req.body = value;
+  next();
+};

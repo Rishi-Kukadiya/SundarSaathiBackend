@@ -38,6 +38,10 @@ const artistSchema = new mongoose.Schema(
       required: true,
       index: true,
     },
+    isTermConditionAccepted : {
+      type : Boolean,  
+      default : true 
+    }, 
     profile_status: {
       type: String,
       enum: ["pending", "active", "suspended"],
