@@ -1,5 +1,5 @@
 import artist from "../models/artist.model.js";
-import { revokeAllSessions } from "../services/token.service.js";
+import { revokeAllSessions } from "./auth/token.service.js";
 
 export const getProfile = async (artistId) => {
   const Artist = await artist

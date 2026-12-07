@@ -1,8 +1,8 @@
 import bcrypt from "bcrypt";
-import artist from "../models/artist.model.js";
-import city from "../models/city.model.js";
-import area from "../models/area.model.js";
-import service from "../models/service.model.js";
+import artist from "../../models/artist.model.js";
+import city from "../../models/city.model.js";
+import area from "../../models/area.model.js";
+import service from "../../models/service.model.js";
 
 const fail = (status, message) => Object.assign(new Error(message), { status });
 

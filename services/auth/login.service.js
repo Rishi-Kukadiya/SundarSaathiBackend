@@ -1,6 +1,6 @@
 import bcrypt from "bcrypt";
-import artist from "../models/artist.model.js";
-import { redis } from "../configs/redis.config.js";
+import artist from "../../models/artist.model.js";
+import { redis } from "../../configs/redis.config.js";
 import {
   createSession,
   rotateSession,

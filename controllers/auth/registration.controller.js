@@ -1,4 +1,4 @@
-import registerartist from "../services/registration.service.js";
+import registerartist from "../../services/auth/registration.service.js";
 
 const register = async (req, res) => {
   try {

@@ -1,6 +1,6 @@
 import crypto from "crypto";
 import jwt from "jsonwebtoken";
-import { redis } from "../configs/redis.config.js";
+import { redis } from "../../configs/redis.config.js";
 
 const hashToken = (token) =>
   crypto.createHash("sha256").update(token).digest("hex");

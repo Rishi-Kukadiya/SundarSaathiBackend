@@ -3,7 +3,7 @@ import {
   refresh,
   logout,
   logoutAll,
-} from "../services/login.service.js";
+} from "../../services/auth/login.service.js";
 
 const cookieBase = {
   httpOnly: true,
@@ -44,7 +44,7 @@ export const loginArtist = async (req, res) => {
   }
 };
 
-const clearAuthCookies = (res) => {
+export const clearAuthCookies = (res) => {
   res.clearCookie("access_token", { ...cookieBase, path: "/" });
   res.clearCookie("refresh_token", { ...cookieBase, path: "/api/v1/auth" });
 };

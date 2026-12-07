@@ -1,5 +1,5 @@
 import express from "express";
-import dotenv from "dotenv";
+import "dotenv/config";
 import cookieParser from "cookie-parser";
 import connectDB from "./configs/moongodb.config.js";
 import { redis } from "./configs/redis.config.js";
@@ -8,7 +8,7 @@ import locationRouter from "./routes/location.routes.js";
 import serviceRouter from "./routes/service.routes.js";
 import adminRouter from "./routes/admin.routes.js"
 
-dotenv.config();
+// dotenv.config();
 const app = express();
 const PORT = process.env.PORT || 5000;
 
