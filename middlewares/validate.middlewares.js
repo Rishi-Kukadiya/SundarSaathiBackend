@@ -15,17 +15,10 @@ export const validate = (schema) => (req, res, next) => {
 };
 
 export const validateParams = (schema) => (req, res, next) => {
-  const { error, value } = schema.validate(req.params, {
-    abortEarly: false,
-    stripUnknown: true,
-    convert: true,
-  });
-  if (error) {
-    return res.status(400).json({
-      success: false,
-      errors: error.details.map((d) => d.message)[0],
-    });
-  }
-  req.body = value;
+  const { error } = schema.validate(req.params);
+  if (error)
+    return res
+      .status(400)
+      .json({ success: false, errors: error.details.map((d) => d.message) });
   next();
 };

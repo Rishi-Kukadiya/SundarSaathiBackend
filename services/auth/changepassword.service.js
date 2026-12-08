@@ -14,7 +14,7 @@ export const changePassword = async ({
   const limitKey = `rl:chpw:artist:${artistId}`;
 
   const attempts = Number(await redis.get(limitKey));
-  if (attempts >= Number(process.env.OTP_MAX_ATTEMPTS))
+  if (attempts >= 5)
     throw fail(429, "Too many failed attempts. Please try again later");
 
   const Artist = await artist
@@ -28,7 +28,7 @@ export const changePassword = async ({
     await redis
       .multi()
       .incr(limitKey)
-      .expire(limitKey, Number(process.env.LOCK_SECONDS))
+      .expire(limitKey, 15*60)
       .exec();
     throw fail(400, "Current password is incorrect");
   }

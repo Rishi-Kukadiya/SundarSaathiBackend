@@ -21,17 +21,18 @@ import {
 } from "../validators/auth/forgotpassword.validator.js";
 import { changepassword } from "../controllers/auth/changepassword.controlller.js";
 import { changePasswordSchema } from "../validators/auth/changepassword.validator.js";
+import { limits } from "../middlewares/ratelimiting.middleware.js";
 
 const router = Router();
 
-router.post("/register", validate(registerSchema), register);
-router.post("/login", validate(loginSchema), loginArtist);
-router.post("/refresh", refreshArtist);
-router.post("/logout", logoutArtist);
+router.post("/register", limits.register , validate(registerSchema), register);
+router.post("/login", limits.login ,  validate(loginSchema), loginArtist);
+router.post("/refresh", limits.refresh ,  refreshArtist);
+router.post("/logout", limits.logout ,  logoutArtist);
 router.post("/logout-all", authenticate, logoutAllArtist);
 router.get("/me", authenticate, me);
-router.post("/forgot-password", validate(forgotPasswordSchema), forgotPassword);
-router.post("/reset-password", validate(resetPasswordSchema), resetpassword);
+router.post("/forgot-password",  limits.forgotPassword , validate(forgotPasswordSchema), forgotPassword);
+router.post("/reset-password", limits.resetPassword ,  validate(resetPasswordSchema), resetpassword);
 router.post(
   "/change-password",
   authenticate,

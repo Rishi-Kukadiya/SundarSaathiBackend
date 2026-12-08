@@ -1,6 +1,9 @@
 import artist from "../models/artist.model.js";
 import { revokeAllSessions } from "./auth/token.service.js";
 
+
+export const fail = (status, message) => Object.assign(new Error(message), { status });
+
 export const getProfile = async (artistId) => {
   const Artist = await artist
     .findById(artistId)

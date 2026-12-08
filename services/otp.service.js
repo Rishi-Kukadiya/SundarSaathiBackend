@@ -109,7 +109,7 @@ export const verify = async ({ purpose, subject, code }) => {
     k.otp,
     rules.maxAttempts,
   );
-  console.log(status); 
+  
   if (status !== 1) throw INVALID();
 
   const provided = Buffer.from(hashCode(purpose, subject, code), "hex");
