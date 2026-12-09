@@ -4,18 +4,7 @@ import {
 } from "../../services/auth/forgotpassword.service.js";
 import { clearAuthCookies } from "./login.controller.js";
 
-// export const forgotPassword = (req, res) => {
-//   res.status(200).json({
-//     success: true,
-//     message: "If this email is registered, a code has been sent",
-//   });
 
-//   try {
-//     requestPasswordReset({ email: req.body.email, ip: req.ip });
-//   } catch (err) {
-//     console.error("Forgot-password failed:", err.message);
-//   }
-// };
 
 export const forgotPassword = (req, res) => {
   res.status(200).json({

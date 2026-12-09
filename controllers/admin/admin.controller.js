@@ -1,4 +1,4 @@
-import { suspendArtist } from "../services/artist.service.js";
+import { suspendArtist } from "../../services/artist.service.js";
 
 export const suspendArtists = async (req, res) => {
   try {

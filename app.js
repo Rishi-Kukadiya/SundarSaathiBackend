@@ -8,7 +8,8 @@ import { redis } from "./configs/redis.config.js";
 import authRouter from "./routes/auth.routes.js";
 import locationRouter from "./routes/location.routes.js";
 import serviceRouter from "./routes/service.routes.js";
-import adminRouter from "./routes/admin.routes.js";
+import adminRouter from "./routes/admin/admin.routes.js";
+import adminAuthRouter from "./routes/admin/auth.routes.js"
 import { validateOtpConfig } from "./configs/otp.config.js";
 
 
@@ -34,6 +35,7 @@ app.use("/api/v1/auth", authRouter);
 app.use("/api/v1/location", locationRouter);
 app.use("/api/v1/service", serviceRouter);
 app.use("/api/v1/admin", adminRouter);
+app.use("/api/v1/admin/auth" , adminAuthRouter); 
 
 const startServer = async () => {
   try {

@@ -1,0 +1,9 @@
+$kind: http-request
+name: /location/cities/:cityId/areas
+url: "{{url}}/api/v1/location/cities/674f10000000000000000001/areas"
+method: GET
+body:
+  type: text
+  content: "{\r\n    \r\n}"
+settings: {}
+order: 2000

@@ -33,7 +33,7 @@ export const corsMiddleware = cors({
 export const originGuard = (req, res, next) => {
   if (SAFE_METHODS.includes(req.method)) return next();
 
-  const origin = req.get("origin");
+  const origin = req.get("origin"); 
   if (origin && !allowedOrigins.includes(origin)) {
     return res.status(403).json({ success: false, message: "Forbidden" });
   }
