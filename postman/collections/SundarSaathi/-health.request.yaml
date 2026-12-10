@@ -1,5 +1,0 @@
-$kind: http-request
-name: /health
-url: "{{url}}/health"
-method: GET
-order: 5000

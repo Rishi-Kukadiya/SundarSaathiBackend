@@ -1,5 +1,0 @@
-$kind: http-request
-name: /admin/auth/refresh
-url: "{{url}}/api/v1/admin/auth/refresh"
-method: POST
-order: 5000

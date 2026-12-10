@@ -84,3 +84,22 @@ export const logoutAll = async (req, res) => {
     return handle(res, err);
   }
 };
+
+export const changePassword = async (req, res) => {
+  try {
+    await adminAuthService.changePassword({
+      adminId: req.adminId, 
+      currentPassword: req.body.current_password,
+      newPassword: req.body.new_password,
+    });
+
+    clearCookies(res);
+
+    return res.status(200).json({
+      success: true,
+      message: "Password changed. Please log in again",
+    });
+  } catch (err) {
+    return handle(res, err);
+  }
+};

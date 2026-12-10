@@ -3,7 +3,10 @@ import admin from "../../models/admin.model.js";
 import { redis } from "../../configs/redis.config.js";
 import * as tokenService from "../auth/token.service.js";
 import { sendAdminLoginAlert } from "../../utils/smpt.delivery.js";
+import { sendPasswordChangedEmail } from "../../utils/smpt.delivery.js";
 
+const CHPW_MAX_ATTEMPTS = 5;
+const CHPW_LOCK_SECONDS = 15 * 60;
 const MAX_ATTEMPTS = Number(process.env.ADMIN_LOGGIN_MAX_ATTEMPTS);
 const LOCK_SECONDS = Number(process.env.ADMIN_LOCK_SECONDS);
 const DUMMY_HASH = bcrypt.hashSync("dummy-password", 10);
@@ -15,7 +18,6 @@ export const login = async ({ identifier, password, ip, userAgent }) => {
     `rl:admin-login:ip:${ip}`,
     `rl:admin-login:id:${identifier}`,
   ];
-
 
   const counts = await Promise.all(limitKeys.map((k) => redis.get(k)));
   if (counts.some((c) => Number(c) >= MAX_ATTEMPTS)) {
@@ -81,3 +83,41 @@ export const refresh = async (refreshToken) => {
 export const logout = (refreshToken) =>
   tokenService.revokeSession(refreshToken);
 export const logoutAll = (adminId) => tokenService.revokeAllSessions(adminId);
+
+export const changePassword = async ({
+  adminId,
+  currentPassword,
+  newPassword,
+}) => {
+  const limitKey = `rl:chpw:admin:${adminId}`;
+
+  const attempts = Number(await redis.get(limitKey));
+  if (attempts >= CHPW_MAX_ATTEMPTS)
+    throw fail(429, "Too many failed attempts. Please try again later");
+
+  const Admin = await admin.findById(adminId).select("+password email status");
+  if (!Admin || Admin.status !== "active") throw fail(401, "Unauthorized");
+
+  const ok = await bcrypt.compare(currentPassword, Admin.password);
+  if (!ok) {
+    await redis
+      .multi()
+      .incr(limitKey)
+      .expire(limitKey, CHPW_LOCK_SECONDS)
+      .exec();
+    throw fail(400, "Current password is incorrect");
+  }
+
+  if (currentPassword === newPassword)
+    throw fail(400, "New password must be different");
+
+  const password = await bcrypt.hash(newPassword, 10);
+  await admin.updateOne({ _id: adminId }, { $set: { password } });
+
+  await redis.del(limitKey);
+  await tokenService.revokeAllSessions(adminId);
+
+  sendPasswordChangedEmail({ to: Admin.email }).catch((err) =>
+    console.error("Password-changed email failed:", err.message),
+  );
+};

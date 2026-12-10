@@ -1,9 +1,0 @@
-workspace:
-  id: 42694b60-9897-4831-8fae-ab1200167a6c
-
-# Each entry here maps a local resource to one or more corresponding objects in Postman Cloud
-cloudResources:
-  collections:
-    ../postman/collections/SundarSaathi: 43793496-e6d5ec76-aede-45ac-9bd3-41394d03194b
-  environments:
-    ../postman/environments/SundarSaathi.environment.yaml: 43793496-55cdc682-7df5-45ec-a6f7-0678d859a12f

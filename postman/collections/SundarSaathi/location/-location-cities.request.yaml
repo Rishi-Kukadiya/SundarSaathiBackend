@@ -1,9 +1,0 @@
-$kind: http-request
-name: /location/cities
-url: "{{url}}/api/v1/location/cities"
-method: GET
-body:
-  type: json
-  content: "{\r\n    \r\n}"
-settings: {}
-order: 1000
