@@ -5,7 +5,11 @@ const templates = {
     subject: "Your password reset code",
     intro: "Use this code to reset your password.",
   },
-  // add a template here for every new OTP purpose
+  artist_email_verify: {
+    subject: "Your email verification code",
+    intro:
+      "Our team asked you to verify your email. Read this code to the team member on your call.",
+  },
 };
 
 export const sendOtpEmail = async ({ to, code, purpose, expiresInSeconds }) => {
@@ -78,5 +82,50 @@ export const sendAdminLoginAlert = async ({ to, ip, userAgent }) => {
       `A new admin login was detected.\n\nTime: ${time} (IST)\nIP address: ${ip}\n` +
       `Device: ${device}\nBrowser: ${browser}\nSystem: ${os}\n\n` +
       `If this was not you, change your admin password immediately.`,
+  });
+};
+
+export const sendArtistApprovedEmail = async ({ to, name }) => {
+  const loginUrl = process.env.FRONTEND_URL
+    ? `\n\nLog in here: ${process.env.FRONTEND_URL}`
+    : "";
+
+  await transporter.sendMail({
+    from: `"${process.env.MAIL_FROM_NAME}" <${process.env.MAIL_USER}>`,
+    to,
+    subject: "Your profile has been approved",
+    text:
+      `Hi ${name},\n\nThank you for speaking with our team. Your profile has been verified and approved, ` +
+      `so you can now log in and start receiving orders.${loginUrl}`,
+  });
+};
+
+const supportLine = () =>
+  process.env.SUPPORT_CONTACT
+    ? `\n\nYou can reach us at: ${process.env.SUPPORT_CONTACT}`
+    : "";
+
+export const sendArtistWarningEmail = async ({ to, name }) => {
+  await transporter.sendMail({
+    from: `"${process.env.MAIL_FROM_NAME}" <${process.env.MAIL_USER}>`,
+    to,
+    subject: "We could not reach you",
+    text:
+      `Hi ${name},\n\nWe tried to reach you twice on the phone number you registered with, but could not speak to you. ` +
+      `Please contact us so we can complete your verification. If we cannot reach you again, your registration will be removed.` +
+      `\n\nIf the phone number you entered was wrong, you can register again with the correct number.` +
+      supportLine(),
+  });
+};
+
+export const sendArtistRemovedEmail = async ({ to, name }) => {
+  await transporter.sendMail({
+    from: `"${process.env.MAIL_FROM_NAME}" <${process.env.MAIL_USER}>`,
+    to,
+    subject: "Your registration was removed",
+    text:
+      `Hi ${name},\n\nWe tried to reach you three times and could not speak to you, so your registration has been removed. ` +
+      `You can register again at any time, and our team will call you again.` +
+      supportLine(),
   });
 };

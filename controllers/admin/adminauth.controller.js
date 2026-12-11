@@ -88,7 +88,7 @@ export const logoutAll = async (req, res) => {
 export const changePassword = async (req, res) => {
   try {
     await adminAuthService.changePassword({
-      adminId: req.adminId, 
+      adminId: req.adminId,
       currentPassword: req.body.current_password,
       newPassword: req.body.new_password,
     });

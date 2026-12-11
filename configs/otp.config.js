@@ -7,8 +7,15 @@ export const otp_purpose = {
     maxSendsPerHour: Number(process.env.OTP_MAX_SEND_PER_HOUR),
     maxSendsPerHourPerIp: Number(process.env.OTP_IP_PER_HOUR),
   },
+  artist_email_verify: {
+    length: Number(process.env.OTP_LENGTH),
+    ttlSeconds: Number(process.env.OTP_TTL),
+    maxAttempts: Number(process.env.OTP_MAX_ATTEMPTS),
+    cooldownSeconds: Number(process.env.OTP_COOLDOWN),
+    maxSendsPerHour: Number(process.env.OTP_MAX_SEND_PER_HOUR),
+    maxSendsPerHourPerIp: Number(process.env.OTP_IP_PER_HOUR),
+  },
 };
-
 
 const REQUIRED_FIELDS = [
   "length",

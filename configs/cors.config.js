@@ -23,6 +23,7 @@ export const corsMiddleware = cors({
     "Authorization",
     "Accept",
     "X-Requested-With",
+    "X-Session-Token",
   ],
   exposedHeaders: ["Retry-After"], // lets the frontend read the 429 retry time
   maxAge: 600, // browser may cache the preflight for 10 minutes
@@ -33,7 +34,7 @@ export const corsMiddleware = cors({
 export const originGuard = (req, res, next) => {
   if (SAFE_METHODS.includes(req.method)) return next();
 
-  const origin = req.get("origin"); 
+  const origin = req.get("origin");
   if (origin && !allowedOrigins.includes(origin)) {
     return res.status(403).json({ success: false, message: "Forbidden" });
   }

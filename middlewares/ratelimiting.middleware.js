@@ -44,5 +44,30 @@ export const limits = {
     limit: 20,
     windowSeconds: 60 * 60,
   }),
+  admin_session: rateLimit({
+    name: "admin-session",
+    limit: 60,
+    windowSeconds: 15 * 60,
+  }),
+  otpLimit: rateLimit({
+    name: "admin-email-otp",
+    limit: 30,
+    windowSeconds: 60 * 60,
+  }),
+  verifyLimit: rateLimit({
+    name: "admin-email-verify",
+    limit: 30,
+    windowSeconds: 60 * 60,
+  }),
+  outcomeLimit: rateLimit({
+    name: "admin-outcome",
+    limit: 30,
+    windowSeconds: 60 * 60,
+  }),
+  listLimit: rateLimit({
+    name: "admin-list",
+    limit: 120,
+    windowSeconds: 15 * 60,
+  }),
   publicRead: rateLimit({ name: "public-read", limit: 120, windowSeconds: 60 }),
 };

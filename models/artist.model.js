@@ -7,7 +7,7 @@ const artistSchema = new mongoose.Schema(
     email: {
       type: String,
       required: true,
-      unique: true,    
+      unique: true,
       lowercase: true,
       trim: true,
       validate: {
@@ -38,19 +38,25 @@ const artistSchema = new mongoose.Schema(
       required: true,
       index: true,
     },
-    isTermConditionAccepted : {
-      type : Boolean,  
-      default : true 
-    }, 
+    isTermConditionAccepted: {
+      type: Boolean,
+      default: true,
+    },
     profile_status: {
       type: String,
       enum: ["pending", "active", "suspended"],
       default: "pending",
       index: true,
     },
+    email_verified: { type: Boolean, default: false },
+    phone_verified: { type: Boolean, default: false },
+    verified_at: { type: Date, default: null },
+    call_attempts: { type: Number, default: 0, min: 0, max: 3 },
+    last_call_attempt_at: { type: Date, default: null },
   },
   { timestamps: { createdAt: "created_at", updatedAt: "updated_at" } },
 );
 
+artistSchema.index({ profile_status: 1, created_at: 1 });
 const artist = mongoose.model("Artist", artistSchema);
 export default artist;
