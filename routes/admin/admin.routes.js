@@ -9,14 +9,36 @@ import {
   artistIdParamSchema,
   listPendingQuerySchema,
   verifyEmailOtpSchema,
+  listManagedQuerySchema,
 } from "../../validators/admin.validator.js";
 import { suspendArtists } from "../../controllers/admin/admin.controller.js";
 import { limits } from "../../middlewares/ratelimiting.middleware.js";
 import * as sessionController from "../../controllers/admin/verifyartist.controller.js";
 import { requireClaim } from "../../middlewares/requireClaim.js";
-import { listPending } from "../../controllers/artist.controller.js";
+import {
+  listPending,
+  listManaged,
+  reactivate,
+} from "../../controllers/artist.controller.js";
 
 const router = Router();
+
+router.get(
+  "/artists/managed",
+  limits.listLimit,
+  ...adminAuth,
+  validateQuery(listManagedQuerySchema),
+  listManaged,
+);
+
+
+router.patch(
+  "/artists/:artistId/reactivate",
+  limits.outcomeLimit,
+  ...adminAuth,
+  validateParams(artistIdParamSchema),
+  reactivate,
+);
 
 router.get(
   "/artists",

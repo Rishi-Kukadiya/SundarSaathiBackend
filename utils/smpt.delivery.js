@@ -129,3 +129,12 @@ export const sendArtistRemovedEmail = async ({ to, name }) => {
       supportLine(),
   });
 };
+
+export const sendArtistReactivatedEmail = async ({ to, name }) => {
+  await transporter.sendMail({
+    from: `"${process.env.MAIL_FROM_NAME}" <${process.env.MAIL_USER}>`,
+    to,
+    subject: "Your account has been restored",
+    text: `Hi ${name},\n\nYour account suspension has ended. You can log in again and continue receiving orders.`,
+  });
+};
