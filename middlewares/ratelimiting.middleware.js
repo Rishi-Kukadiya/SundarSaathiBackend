@@ -69,5 +69,10 @@ export const limits = {
     limit: 120,
     windowSeconds: 15 * 60,
   }),
+  writeLimit: rateLimit({
+    name: "admin-mehndi-write",
+    limit: 60,
+    windowSeconds: 15 * 60,
+  }),
   publicRead: rateLimit({ name: "public-read", limit: 120, windowSeconds: 60 }),
 };
