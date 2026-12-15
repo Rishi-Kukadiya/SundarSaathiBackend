@@ -35,7 +35,7 @@ export const listDesigns = async ({
   const [designs, total] = await Promise.all([
     MehndiDesign.find(filter)
       .select(
-        "title images style coverage occasion motifs complexity estimated_time_mins likes_count is_active created_at +artist_payout_paise",
+        "title description images style coverage occasion motifs complexity estimated_time_mins likes_count is_active created_at +artist_payout_paise",
       )
       .sort(SORTS[sort])
       .skip((page - 1) * PAGE_SIZE)
@@ -47,6 +47,7 @@ export const listDesigns = async ({
   const items = designs.map((d) => ({
     _id: d._id,
     title: d.title,
+    description : d.description , 
     cover_image: d.images,
     style: d.style,
     coverage: d.coverage,
