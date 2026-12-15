@@ -58,6 +58,7 @@ export const createDesign = async ({ data, adminId }) => {
       occasion: occasion.map((e) => e.slug),
       motifs: motifs.map((e) => e.slug),
       coverage: coverage.slug,
+      application_area: data.application_area,
       complexity: data.complexity,
       estimated_time_mins: data.estimated_time_mins,
       artist_payout_paise: data.artist_payout_paise,
@@ -126,6 +127,8 @@ export const updateDesign = async ({ designId, data }) => {
   if (data.title !== undefined) set.title = data.title;
   if (data.description !== undefined) set.description = data.description;
   if (data.complexity !== undefined) set.complexity = data.complexity;
+  if (data.application_area !== undefined)
+    set.application_area = data.application_area;
   if (data.estimated_time_mins !== undefined)
     set.estimated_time_mins = data.estimated_time_mins;
   if (data.artist_payout_paise !== undefined)

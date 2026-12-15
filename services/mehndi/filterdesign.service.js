@@ -15,6 +15,7 @@ export const listDesigns = async ({
   status,
   style,
   coverage,
+  application_area,
   occasion,
   motif,
   complexity,
@@ -27,6 +28,7 @@ export const listDesigns = async ({
 
   if (style) filter.style = style;
   if (coverage) filter.coverage = coverage;
+  if (application_area) filter.application_area = application_area;
   if (complexity) filter.complexity = complexity;
   if (occasion) filter.occasion = occasion; // matches when the list contains it
   if (motif) filter.motifs = motif;
@@ -35,7 +37,7 @@ export const listDesigns = async ({
   const [designs, total] = await Promise.all([
     MehndiDesign.find(filter)
       .select(
-        "title description images style coverage occasion motifs complexity estimated_time_mins likes_count is_active created_at +artist_payout_paise",
+        "title description images style coverage application_area occasion motifs complexity estimated_time_mins likes_count is_active created_at +artist_payout_paise",
       )
       .sort(SORTS[sort])
       .skip((page - 1) * PAGE_SIZE)
@@ -51,6 +53,7 @@ export const listDesigns = async ({
     cover_image: d.images,
     style: d.style,
     coverage: d.coverage,
+    application_area: d.application_area,
     occasion: d.occasion,
     motifs: d.motifs,
     complexity: d.complexity,

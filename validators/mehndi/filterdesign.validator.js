@@ -37,6 +37,12 @@ export const listMehndiDesignsQuerySchema = Joi.object({
 
   style: slugQuery,
   coverage: slugQuery,
+  application_area: Joi.string()
+    .valid("single-hand", "both-hand", "single-leg", "double leg")
+    .messages({
+      "any.only":
+        "Application area must be single-hand, both-hand, single-leg, or double leg",
+    }),
   occasion: slugQuery,
   motif: slugQuery,
 

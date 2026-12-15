@@ -38,13 +38,18 @@ const mehndiDesignSchema = new mongoose.Schema(
     occasion: { type: [slugField], default: [], validate: maxLength(6) },
     motifs: { type: [slugField], default: [], validate: maxLength(15) },
     coverage: { ...slugField, required: true },
+    application_area: {
+      type: String,
+      required: true,
+      enum: ["single-hand", "both-hand", "single-leg", "both-leg"],
+    },
     complexity: {
       type: String,
       required: true,
       enum: ["basic", "medium", "intricate"],
     },
 
-    // per hand
+
     estimated_time_mins: {
       type: Number,
       required: true,
@@ -55,7 +60,7 @@ const mehndiDesignSchema = new mongoose.Schema(
       },
     },
 
-    // per hand prise
+    
     artist_payout_paise: {
       type: Number,
       required: true,

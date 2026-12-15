@@ -67,6 +67,14 @@ export const createMehndiDesignSchema = Joi.object({
     "any.required": "Coverage is required",
   }),
 
+  application_area: Joi.string()
+    .valid("single-hand", "both-hand", "single-leg", "double leg")
+    .required()
+    .messages({
+      "any.only": "Application area must be single-hand, both-hand, single-leg, or double leg",
+      "any.required": "Application area is required",
+    }),
+
   complexity: Joi.string()
     .valid("basic", "medium", "intricate")
     .required()
@@ -192,6 +200,12 @@ export const updateMehndiDesignSchema = Joi.object({
     "string.min": "Coverage must be at least 2 characters",
     "string.max": "Coverage cannot exceed 40 characters",
   }),
+
+  application_area: Joi.string()
+    .valid("single-hand", "both-hand", "single-leg", "double leg")
+    .messages({
+      "any.only": "Application area must be single-hand, both-hand, single-leg, or double leg",
+    }),
 
   complexity: Joi.string().valid("basic", "medium", "intricate").messages({
     "string.base": "Complexity must be a valid string",
