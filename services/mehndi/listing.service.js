@@ -3,15 +3,8 @@ import MehndiAttribute from "../../models/mehndi/attributes.model.js";
 import MehndiLike from "../../models/mehndi/likes.model.js";
 import { toSlug } from "../../utils/slug.js";
 import { fail } from "../../utils/httpErrors.js";
+import { assertAllowedImageHosts } from "../../utils/imageHost.js"
 
-const assertAllowedImageHosts = (urls) => {
-  const regex = /^https:\/\/i\.pinimg\.com\/.*\.jpg$/;
-  for (const url of urls) {
-    if (!regex.test(url)) {
-      throw fail(400, `Image host not allowed: ${url}`);
-    }
-  }
-};
 
 const toEntry = (type, text) => {
   const slug = toSlug(text);
