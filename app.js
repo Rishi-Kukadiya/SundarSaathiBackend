@@ -13,6 +13,7 @@ import adminAuthRouter from "./routes/admin/auth.routes.js"
 import mehndiAdminRouter from "./routes/admin/mehdi.routes.js"
 import cityAdminRoutes from './routes/admin/location.routes.js';
 import haircutAdminRoutes from './routes/admin/haircut.routes.js';
+import facialAdminRoutes from './routes/admin/facial.routes.js';
 
 import { validateOtpConfig } from "./configs/otp.config.js";
 
@@ -43,6 +44,7 @@ app.use("/api/v1/admin/auth" , adminAuthRouter);
 app.use('/api/v1/admin/mehndi', mehndiAdminRouter);
 app.use('/api/v1/admin/cities', cityAdminRoutes);
 app.use('/api/v1/admin/haircut', haircutAdminRoutes);
+app.use('/api/v1/admin/facial', facialAdminRoutes);
 
 const startServer = async () => {
   try {

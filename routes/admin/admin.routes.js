@@ -4,7 +4,7 @@ import {
   validateParams,
   validate,
   validateQuery,
-} from "../../middlewares/validate.middlewares.js";
+} from "../../middlewares/validate.middlewares.js"; 
 import {
   artistIdParamSchema,
   listPendingQuerySchema,
