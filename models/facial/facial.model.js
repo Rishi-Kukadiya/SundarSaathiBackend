@@ -2,6 +2,15 @@ import mongoose from "mongoose";
 
 const SLUG_REGEX = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 
+const imagesValid = {
+  validator: (urls) =>
+    Array.isArray(urls) &&
+    urls.length <= 5 &&
+    new Set(urls).size === urls.length &&
+    urls.every((u) => /^https:\/\/\S+$/.test(u)),
+  message: "Images must be up to 5 unique https URLs",
+};
+
 const facialServiceSchema = new mongoose.Schema(
   {
     name: {
@@ -25,6 +34,11 @@ const facialServiceSchema = new mongoose.Schema(
       trim: true,
       maxlength: 1000,
       default: "",
+    },
+    images: {
+      type: [{ type: String, trim: true }],
+      default: [],
+      validate: imagesValid,
     },
     duration_mins: {
       type: Number,

@@ -1,4 +1,5 @@
 import FacialService from "../../models/facial/facial.model.js";
+import { assertAllowedImageHosts } from "../../utils/imageHost.js";
 import { toSlug } from "../../utils/slug.js";
 import { fail } from "../../utils/httpErrors.js";
 
@@ -11,13 +12,14 @@ const SORTS = {
 };
 
 const FACIAL_ADMIN_FIELDS =
-  "_id name slug description duration_mins base_price is_active created_by created_at updated_at";
+  "_id name slug description images duration_mins base_price is_active created_by created_at updated_at";
 
 const formatFacialService = (doc) => ({
   _id: doc._id,
   name: doc.name,
   slug: doc.slug,
   description: doc.description ?? "",
+  images: Array.isArray(doc.images) ? doc.images : [],
   duration_mins: doc.duration_mins,
   base_price: doc.base_price,
   is_active: doc.is_active,
@@ -45,6 +47,8 @@ const handlePersistenceError = (err) => {
 };
 
 export const createFacialService = async ({ data, adminId }) => {
+  assertAllowedImageHosts(data.images);
+
   const slug = data.slug ? toSlug(data.slug) : toSlug(data.name);
   if (!slug) {
     throw fail(400, "Name must contain letters or numbers in English");
@@ -55,6 +59,7 @@ export const createFacialService = async ({ data, adminId }) => {
       name: data.name,
       slug,
       description: data.description ?? "",
+      images: data.images,
       duration_mins: data.duration_mins,
       base_price: data.base_price,
       is_active: true,
@@ -107,12 +112,16 @@ export const listFacialServices = async ({
   };
 };
 
-const EDITABLE_FIELDS = ["name", "description", "duration_mins", "base_price"];
+const EDITABLE_FIELDS = ["name", "description", "images", "duration_mins", "base_price"];
 
 export const updateFacialService = async ({ facialId, data }) => {
   const set = {};
   for (const field of EDITABLE_FIELDS) {
     if (data[field] !== undefined) set[field] = data[field];
+  }
+
+  if (set.images !== undefined) {
+    assertAllowedImageHosts(set.images);
   }
 
   if (data.slug !== undefined) {

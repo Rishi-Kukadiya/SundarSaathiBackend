@@ -40,6 +40,32 @@ export const createFacialServiceSchema = Joi.object({
     "string.max": "Description cannot exceed 1000 characters",
   }),
 
+  images: Joi.array()
+    .items(
+      Joi.string()
+        .trim()
+        .max(2000)
+        .uri({ scheme: ["https"] })
+        .messages({
+          "string.base": "Each image URL must be a valid string",
+          "string.empty": "Image URL cannot be empty",
+          "string.max": "Image URL cannot exceed 2000 characters",
+          "string.uri": "Each image must be a valid HTTPS URL",
+        }),
+    )
+    .min(1)
+    .max(5)
+    .unique()
+    .required()
+    .messages({
+      "array.base": "Images must be a valid array",
+      "array.empty": "At least one image is required",
+      "array.min": "At least one image is required",
+      "array.max": "A maximum of 5 images is allowed",
+      "array.unique": "Duplicate image URLs are not allowed",
+      "any.required": "Images are required",
+    }),
+
   duration_mins: Joi.number()
     .integer()
     .min(1)
@@ -121,6 +147,30 @@ export const updateFacialServiceSchema = Joi.object({
     "string.base": "Description must be a valid string",
     "string.max": "Description cannot exceed 1000 characters",
   }),
+
+  images: Joi.array()
+    .items(
+      Joi.string()
+        .trim()
+        .max(2000)
+        .uri({ scheme: ["https"] })
+        .messages({
+          "string.base": "Each image URL must be a valid string",
+          "string.empty": "Image URL cannot be empty",
+          "string.max": "Image URL cannot exceed 2000 characters",
+          "string.uri": "Each image must be a valid HTTPS URL",
+        }),
+    )
+    .min(1)
+    .max(5)
+    .unique()
+    .messages({
+      "array.base": "Images must be a valid array",
+      "array.empty": "Images cannot be empty",
+      "array.min": "At least one image is required",
+      "array.max": "A maximum of 5 images is allowed",
+      "array.unique": "Duplicate image URLs are not allowed",
+    }),
 
   duration_mins: Joi.number().integer().min(1).max(1440).messages({
     "number.base": "Duration must be a valid number",
